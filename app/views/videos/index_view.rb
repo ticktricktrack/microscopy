@@ -6,15 +6,25 @@ class Views::Videos::IndexView < Views::Base
     </svg>
   SVG
 
-  def initialize(videos:)
+  def initialize(videos:, new_video: Video.new, form_open: false)
     @videos = videos
+    @new_video = new_video
+    @form_open = form_open
   end
 
   def view_template
     content_for(:title, "Videos – Microscopy")
 
     div(class: "w-full") do
-      page_header
+      Collapsible(open: @form_open) do
+        page_header
+        CollapsibleContent() do
+          Card(class: "mt-4 p-6") do
+            render Views::Videos::FormView.new(video: @new_video)
+          end
+        end
+      end
+
       Separator(class: "my-6")
 
       if @videos.any?
@@ -38,7 +48,12 @@ class Views::Videos::IndexView < Views::Base
         Heading(level: 1) { "Videos" }
         Text(as: "p", size: "2", weight: "muted", class: "mt-1") { "Microscopy videos from the community" }
       end
-      Badge(variant: :primary) { "#{@videos.size} #{"video".pluralize(@videos.size)}" }
+      div(class: "flex items-center gap-3") do
+        Badge(variant: :primary) { "#{@videos.size} #{"video".pluralize(@videos.size)}" }
+        CollapsibleTrigger() do
+          Button(variant: :outline, size: :sm) { "+ Add Video" }
+        end
+      end
     end
   end
 
