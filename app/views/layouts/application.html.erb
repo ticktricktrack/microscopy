@@ -24,7 +24,8 @@
   </head>
 
   <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+    <%= render Views::Shared::NavView.new %>
+    <main class="container mx-auto pt-20 px-5">
       <%= yield %>
     </main>
   </body>

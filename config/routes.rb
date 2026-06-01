@@ -11,6 +11,9 @@ Rails.application.routes.draw do
 
   resources :videos, only: [ :index, :show, :create ]
 
+  get "about", to: "pages#about", as: :about
+  get "microscope", to: "pages#microscope", as: :microscope
+
   # Defines the root path route ("/")
   root "videos#index"
 end
