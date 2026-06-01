@@ -5,8 +5,8 @@ class VideosController < ApplicationController
   end
 
   def show
-    video = Video.find(params[:id])
-    render Views::Videos::ShowView.new(video:, all_critters: Critter.order(:name))
+    video = Video.includes(:critter_videos).find(params[:id])
+    render Views::Videos::ShowView.new(video:, all_critters: Critter.with_attached_photos.order(:name))
   end
 
   def create
