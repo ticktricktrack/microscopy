@@ -14,36 +14,55 @@ class Views::Videos::IndexView < Views::Base
     content_for(:title, "Videos – Microscopy")
 
     div(class: "w-full") do
-      div(class: "flex items-center justify-between mb-8") do
-        h1(class: "text-3xl font-bold text-gray-900") { "Videos" }
-      end
+      page_header
+      Separator(class: "my-6")
 
       if @videos.any?
         div(class: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6") do
           @videos.each { |video| video_card(video) }
         end
       else
-        p(class: "text-gray-500 text-center py-16") { "No videos yet." }
+        div(class: "flex flex-col items-center justify-center py-24 gap-3") do
+          raw safe(PLACEHOLDER_ICON)
+          Text(weight: "muted") { "No videos yet." }
+        end
       end
     end
   end
 
   private
 
-  def video_card(video)
-    a(href: video_path(video), class: "group block bg-white rounded-xl shadow hover:shadow-md transition-shadow overflow-hidden") do
-      if video.preview_image.present?
-        img(src: video.preview_image, alt: video.title, class: "w-full h-48 object-cover group-hover:opacity-90 transition-opacity")
-      else
-        div(class: "w-full h-48 bg-gray-200 flex items-center justify-center") do
-          raw safe(PLACEHOLDER_ICON)
-        end
+  def page_header
+    div(class: "flex items-center justify-between") do
+      div do
+        Heading(level: 1) { "Videos" }
+        Text(as: "p", size: "2", weight: "muted", class: "mt-1") { "Microscopy videos from the community" }
       end
+      Badge(variant: :primary) { "#{@videos.size} #{"video".pluralize(@videos.size)}" }
+    end
+  end
 
-      div(class: "p-4") do
-        h2(class: "text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2") { video.title }
-        if video.upload_date.present?
-          p(class: "mt-1 text-sm text-gray-500") { video.upload_date.strftime("%B %-d, %Y") }
+  def video_card(video)
+    a(href: video_path(video), class: "group block") do
+      Card(class: "overflow-hidden hover:shadow-md transition-all duration-200 h-full") do
+        div(class: "relative overflow-hidden") do
+          if video.preview_image.present?
+            img(src: video.preview_image, alt: video.title,
+                class: "w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300")
+          else
+            div(class: "w-full h-48 bg-muted flex items-center justify-center") do
+              raw safe(PLACEHOLDER_ICON)
+            end
+          end
+        end
+
+        CardHeader() do
+          CardTitle(class: "line-clamp-2 group-hover:text-primary transition-colors") { video.title }
+          if video.upload_date.present?
+            div(class: "pt-1") do
+              Badge(variant: :outline, size: :sm) { video.upload_date.strftime("%B %-d, %Y") }
+            end
+          end
         end
       end
     end
