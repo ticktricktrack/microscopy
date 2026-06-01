@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_01_090515) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_01_091726) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -48,6 +48,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_01_090515) do
     t.index ["critter_id"], name: "index_critter_links_on_critter_id"
   end
 
+  create_table "critter_videos", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "critter_id", null: false
+    t.datetime "updated_at", null: false
+    t.integer "video_id", null: false
+    t.index ["critter_id"], name: "index_critter_videos_on_critter_id"
+    t.index ["video_id"], name: "index_critter_videos_on_video_id"
+  end
+
   create_table "critters", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"
@@ -70,4 +79,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_01_090515) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "critter_links", "critters"
+  add_foreign_key "critter_videos", "critters"
+  add_foreign_key "critter_videos", "videos"
 end

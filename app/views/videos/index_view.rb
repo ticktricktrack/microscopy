@@ -78,6 +78,13 @@ class Views::Videos::IndexView < Views::Base
               Badge(variant: :outline, size: :sm) { video.upload_date.strftime("%B %-d, %Y") }
             end
           end
+          if video.critters.any?
+            div(class: "flex flex-wrap gap-1 pt-2") do
+              video.critters.each do |critter|
+                span(class: "inline-block px-2 py-0.5 rounded-full bg-muted text-xs font-medium text-muted-foreground") { critter.name }
+              end
+            end
+          end
         end
       end
     end

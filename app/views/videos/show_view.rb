@@ -11,15 +11,16 @@ class Views::Videos::ShowView < Views::Base
     </svg>
   SVG
 
-  def initialize(video:)
+  def initialize(video:, all_critters: [])
     @video = video
+    @all_critters = all_critters
   end
 
   def view_template
     embed_id = youtube_embed_id(@video.youtube_link)
     content_for(:title, "#{@video.title} – Microscopy")
 
-    div(class: "w-full max-w-4xl mx-auto") do
+    div(class: "w-full max-w-4xl mx-auto space-y-8") do
       a(href: videos_path, class: "text-sm text-blue-600 hover:underline") { "← All Videos" }
 
       h1(class: "mt-4 text-3xl font-bold text-gray-900") { @video.title }
@@ -52,7 +53,7 @@ class Views::Videos::ShowView < Views::Base
         end
       end
 
-      div(class: "mt-8 flex flex-wrap gap-4") do
+      div(class: "flex flex-wrap gap-3") do
         if @video.youtube_link.present?
           a(href: @video.youtube_link, target: "_blank", rel: "noopener noreferrer",
             class: "inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors") do
@@ -67,6 +68,13 @@ class Views::Videos::ShowView < Views::Base
             raw safe(REDDIT_ICON)
             span { "View on Reddit" }
           end
+        end
+      end
+
+      div do
+        Heading(level: 2, size: "xl", class: "mb-4") { "Critters Featured" }
+        Card(class: "p-5") do
+          render Views::Videos::CrittersSection.new(video: @video, all_critters: @all_critters)
         end
       end
     end

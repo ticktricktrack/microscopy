@@ -1,12 +1,12 @@
 class VideosController < ApplicationController
   def index
-    videos = Video.order(upload_date: :desc)
+    videos = Video.includes(:critters).order(upload_date: :desc)
     render Views::Videos::IndexView.new(videos:, new_video: Video.new)
   end
 
   def show
     video = Video.find(params[:id])
-    render Views::Videos::ShowView.new(video:)
+    render Views::Videos::ShowView.new(video:, all_critters: Critter.order(:name))
   end
 
   def create
@@ -14,7 +14,7 @@ class VideosController < ApplicationController
     if video.save
       redirect_to videos_path, status: :see_other
     else
-      videos = Video.order(upload_date: :desc)
+      videos = Video.includes(:critters).order(upload_date: :desc)
       render Views::Videos::IndexView.new(videos:, new_video: video, form_open: true),
              status: :unprocessable_entity
     end
