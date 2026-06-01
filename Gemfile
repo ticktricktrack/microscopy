@@ -67,3 +67,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "ruby_ui", "~> 1.2", group: :development, require: false
+
+gem "tailwind_merge", "~> 1.5"
