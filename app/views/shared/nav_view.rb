@@ -22,6 +22,7 @@ class Views::Shared::NavView < Views::Base
   def nav_links
     div(class: "flex items-center gap-1") do
       nav_link(videos_path, "Videos")
+      nav_link(critters_path, "Critters")
       nav_link(microscope_path, "Microscope")
       nav_link(about_path, "About")
     end

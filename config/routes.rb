@@ -11,6 +11,13 @@ Rails.application.routes.draw do
 
   resources :videos, only: [ :index, :show, :create ]
 
+  resources :critters, only: [ :index, :show, :create ] do
+    member do
+      post :upload_photos
+    end
+    resources :critter_links, only: [ :create, :destroy ]
+  end
+
   get "about", to: "pages#about", as: :about
   get "microscope", to: "pages#microscope", as: :microscope
 
