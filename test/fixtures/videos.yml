@@ -1,0 +1,39 @@
+cellular_journey:
+  title: "A Journey Through the Cell"
+  description: "An in-depth look at cellular structures captured with a fluorescence microscope, highlighting mitochondria and the endoplasmic reticulum."
+  youtube_link: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  preview_image: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
+  reddit_link: "https://www.reddit.com/r/microscopy/comments/example1"
+  upload_date: 2024-03-15
+
+pollen_grains:
+  title: "Pollen Grains Under the Electron Microscope"
+  description: "Scanning electron microscopy reveals the intricate surface textures of various pollen grains collected from wildflowers."
+  youtube_link: "https://www.youtube.com/watch?v=example2"
+  preview_image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/280px-PNG_transparency_demonstration_1.png"
+  reddit_link: "https://www.reddit.com/r/microscopy/comments/example2"
+  upload_date: 2024-05-22
+
+tardigrade_closeup:
+  title: "Tardigrade Close-Up: Water Bears in Motion"
+  description: "Watch a living tardigrade navigate a drop of water. Filmed at 400x magnification using phase-contrast microscopy."
+  youtube_link: "https://www.youtube.com/watch?v=example3"
+  preview_image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Waterbear.jpg/320px-Waterbear.jpg"
+  reddit_link: "https://www.reddit.com/r/microscopy/comments/example3"
+  upload_date: 2024-07-08
+
+crystal_growth:
+  title: "Vitamin C Crystal Growth Time-Lapse"
+  description: "A polarised light microscopy time-lapse showing ascorbic acid crystals growing in real time, producing vivid interference colours."
+  youtube_link: "https://www.youtube.com/watch?v=example4"
+  preview_image: ""
+  reddit_link: "https://www.reddit.com/r/microscopy/comments/example4"
+  upload_date: 2024-09-30
+
+blood_cells:
+  title: "Human Blood Cells – Brightfield vs DIC"
+  description: "A side-by-side comparison of red and white blood cells imaged with brightfield and differential interference contrast microscopy."
+  youtube_link: "https://www.youtube.com/watch?v=example5"
+  preview_image: ""
+  reddit_link: ""
+  upload_date: 2025-01-17
