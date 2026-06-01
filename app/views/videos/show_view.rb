@@ -69,13 +69,6 @@ class Views::Videos::ShowView < Views::Base
           end
         end
       end
-
-      if @video.preview_image.present? && embed_id.present?
-        div(class: "mt-8") do
-          h2(class: "text-lg font-semibold text-gray-800 mb-2") { "Preview Image" }
-          img(src: @video.preview_image, alt: @video.title, class: "rounded-lg shadow max-w-sm")
-        end
-      end
     end
   end
 
